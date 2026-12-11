@@ -1,6 +1,6 @@
 {
   // Bedrock Group website: static pages in ./public, enquiry form handled by src/index.js
-  "name": "bedrock-website",
+  "name": "bedrock-web",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
