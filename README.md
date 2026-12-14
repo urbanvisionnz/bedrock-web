@@ -1,6 +1,6 @@
 # Bedrock Group website
 
-Five static pages plus a contact form, hosted on Cloudflare Workers (static assets). Brand: the Kāinga direction.
+Five static pages plus a contact form, hosted on Cloudflare Workers (static assets). Brand: Bedrock Group brand kit (terracotta #C83F28, ochre #C46335, earth #2B1810, stone #8C8C8C, white). Headings in Bitter, paragraphs in Plus Jakarta Sans, both self-hosted in `public/assets/fonts` under the SIL Open Font Licence. Logos and icons are in `public/assets/logo` (two-tone in the header, white monochrome in the footer).
 
 ```
 public/            the website (plain HTML + CSS, no build step)
@@ -10,7 +10,7 @@ public/            the website (plain HTML + CSS, no build step)
   about.html       About us, governance, privacy
   contact.html     Enquiry form
   404.html
-  assets/          styles.css, site.js, favicon.svg, photos (add to assets/photos/)
+  assets/          styles.css, site.js, fonts/, logo/, photos (add to assets/photos/)
 src/index.js       Worker: serves public/ and handles POST /api/enquiry
 wrangler.jsonc     Cloudflare configuration
 ```
@@ -21,7 +21,7 @@ Search the HTML for `[` to find every placeholder. The main ones:
 
 - Photos: each grey/blue box labelled "Photo: …". Put images in `public/assets/photos/` (about 2000 px on the long edge, ~300 KB, JPG or WebP) and replace the `<div class="placeholder">…</div>` inside that `.photo` box with `<img src="assets/photos/your-file.jpg" alt="Describe the photo">`. Get written consent for photos of people or identifiable homes.
 - Testimonials: real quotes only, with written permission. Remove the `quote--draft` class and the "Testimonial to come" tag when replaced.
-- Mission statement, charity number, phone number, reply time, team names, governance wording.
+- Mission statement, phone number, reply time, team names, governance wording.
 - Specification detail on `homes.html` (insulation, glazing, ventilation, certifications).
 - Track record on `our-work.html`: confirm wording and statuses with the Diocese. The figures come from the Synod Housing Programme update (21 dwellings across 5 sites by end of 2026).
 
