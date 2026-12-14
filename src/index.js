@@ -67,7 +67,7 @@ async function handleEnquiry(request, env) {
   const text = lines.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nMessage:\n${f.message}\n`;
   const html =
     '<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">' +
-    lines.map(([k, v]) => `<tr><td style="color:#4F5D56"><b>${k}</b></td><td>${escapeHtml(v)}</td></tr>`).join('') +
+    lines.map(([k, v]) => `<tr><td style="color:#665953"><b>${k}</b></td><td>${escapeHtml(v)}</td></tr>`).join('') +
     `</table><p style="font-family:Arial,sans-serif;font-size:15px;white-space:pre-wrap">${escapeHtml(f.message)}</p>`;
 
   if (!env.EMAIL) {
