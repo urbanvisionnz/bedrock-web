@@ -20,7 +20,7 @@
     "TO_ADDRESS": "enquiries@bedrockgroup.org.nz"
   },
   // Custom domains: add once the domain is on Cloudflare.
-  // "routes": [{ "pattern": "bedrockgroup.org.nz", "custom_domain": true }],
+   "routes": [{ "pattern": "bedrockgroup.org.nz", "custom_domain": true }],
   "observability": { "enabled": true }
   // Secret, set with: npx wrangler secret put TURNSTILE_SECRET
 }
