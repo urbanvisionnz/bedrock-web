@@ -305,3 +305,8 @@ a.card:hover, figure.card:hover { transform: translateY(-6px); border-color: #CD
 .hero-head { grid-column: 1 / -1; }
 .hero-title { font-size: min(8.2rem, 8.4vw); font-weight: 800; line-height: 1; letter-spacing: -0.012em; word-spacing: 0.04em; margin: 0; }
 @media (max-width: 760px) { .hero-title { font-size: 12vw; } }
+
+/* Hero photo: full width of the page, whole image shown */
+.hero-figure { grid-column: 1 / -1; }
+.hero-figure .photo { aspect-ratio: auto; }
+.hero-figure .photo img { height: auto; }
