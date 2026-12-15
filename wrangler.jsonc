@@ -19,6 +19,14 @@
     "FROM_ADDRESS": "website@notify.bedrockgroup.org.nz",
     "TO_ADDRESS": "enquiries@bedrockgroup.org.nz"
   },
+  // Branch Previews (wrangler preview). Previews never send real enquiries:
+  // there is no EMAIL binding here, so the Worker only logs test submissions.
+  "previews": {
+    "vars": {
+      "FROM_ADDRESS": "preview@notify.bedrockgroup.org.nz",
+      "TO_ADDRESS": "preview-test@bedrockgroup.org.nz"
+    }
+  },
   // Custom domains: add once the domain is on Cloudflare.
    "routes": [{ "pattern": "bedrockgroup.org.nz", "custom_domain": true }],
   "observability": { "enabled": true }
