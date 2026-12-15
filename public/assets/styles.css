@@ -308,6 +308,35 @@ fieldset { border: 0; padding: 0; margin: 0; }
   .hero .stones { margin-top: -28px; }
   .cta { align-items: start; }
 }
+/* ---------- Home: what we build, as a builder's spec sheet ---------- */
+.spec-heading { max-width: 16em; margin-bottom: 56px; }
+.spec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; align-items: center; }
+.spec-row--flip .spec-photo { order: 2; }
+.spec-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; background: var(--sand-deep); }
+.spec-photo img { width: 100%; height: 100%; object-fit: cover; }
+.spec-photo--plan { background: var(--white); border: 1px solid var(--line); padding: 16px; }
+.spec-photo--plan img { object-fit: contain; }
+.spec-text h3 { font-size: 1.6rem; margin: 0 0 8px; }
+.spec-text > p { margin: 0 0 20px; font-size: 1.05rem; line-height: 1.55; max-width: 30em; }
+.spec-facts { margin: 0 0 22px; display: grid; gap: 10px; }
+.spec-facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 16px; align-items: baseline; }
+.spec-facts dt { color: var(--muted); font-weight: 600; }
+.spec-facts dd { margin: 0; }
+.spec-link { font-weight: 700; }
+.spec-sep { display: flex; align-items: flex-end; gap: 6px; height: 32px; margin: 48px 0; max-width: 28rem; }
+.spec-sep--right { margin-left: auto; }
+.spec-sep span { display: block; flex: none; }
+.s-earth { background: var(--earth); } .s-terracotta { background: var(--terracotta); } .s-ochre { background: var(--ochre); } .s-accent { background: #8A4A34; }
+.spec-note { display: flex; gap: 20px; align-items: flex-start; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); max-width: 52em; }
+.spec-note-mark { flex: none; width: 32px; height: 20px; margin-top: 6px; background: var(--terracotta); border-radius: 7px 4px 8px 5px; }
+.spec-note p { margin: 0; font-size: 1.05rem; }
+@media (max-width: 760px) {
+  .spec-row { grid-template-columns: 1fr; gap: 24px; }
+  .spec-row--flip .spec-photo { order: 0; }
+  .spec-facts div { grid-template-columns: 6rem 1fr; }
+  .spec-sep { margin: 40px 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .course .stone { opacity: 1; transform: none; }
