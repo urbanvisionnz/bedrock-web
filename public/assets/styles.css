@@ -341,3 +341,52 @@ fieldset { border: 0; padding: 0; margin: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .course .stone { opacity: 1; transform: none; }
 }
+
+/* ---------- Photo backgrounds: inner page heroes and the enquiry band ---------- */
+/* Each inner page opens on a photo of its own subject. The photo sits to the right;
+   a wash from the left keeps the headline and lead on plain ground. */
+.page-hero--photo {
+  padding: 104px 0 96px;
+  background:
+    linear-gradient(90deg, var(--white) 0%, var(--white) 42%, rgba(255, 255, 255, 0.86) 58%, rgba(255, 255, 255, 0) 84%),
+    var(--bg) right center / cover no-repeat var(--sand);
+  border-bottom: 1px solid var(--line);
+}
+.page-hero--photo h1 { max-width: 12em; }
+.page-hero--photo .lead { max-width: 30em; }
+
+.page-hero--dark {
+  background:
+    linear-gradient(90deg, rgba(43, 24, 16, 0.96) 0%, rgba(43, 24, 16, 0.9) 44%, rgba(43, 24, 16, 0.4) 86%),
+    var(--bg) right center / cover no-repeat var(--earth);
+  border-bottom: 0;
+}
+.page-hero--dark h1 { color: var(--white); }
+.page-hero--dark .lead { color: var(--on-dark); }
+
+.cta--photo {
+  padding: 56px clamp(24px, 5vw, 64px);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, rgba(43, 24, 16, 0.92) 0%, rgba(43, 24, 16, 0.78) 55%, rgba(43, 24, 16, 0.5) 100%),
+    url(photos/bg-cta-earth.webp) center / cover no-repeat var(--earth);
+  color: var(--on-dark);
+}
+.cta--photo h2 { color: var(--white); }
+.cta--photo p { color: var(--on-dark); }
+
+@media (max-width: 760px) {
+  /* Text runs the full width on phones, so the wash covers it all. */
+  .page-hero--photo {
+    padding: 64px 0 56px;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+      var(--bg) 70% center / cover no-repeat var(--sand);
+  }
+  .page-hero--dark {
+    background:
+      linear-gradient(rgba(43, 24, 16, 0.88), rgba(43, 24, 16, 0.88)),
+      var(--bg) 70% center / cover no-repeat var(--earth);
+  }
+  .cta--photo { padding: 40px 24px; }
+}
