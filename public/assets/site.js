@@ -56,52 +56,16 @@
   });
 })();
 
-// Motion: typewriter hero heading and scroll reveal.
+// Motion: the home page's stone course is laid once, stone by stone, when it comes into view.
 (function () {
+  var course = document.querySelector('.course');
+  if (!course) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Typewriter
-  var h = document.querySelector('.typewriter');
-  if (h && !reduce) {
-    var text = h.getAttribute('data-text') || h.textContent;
-    h.setAttribute('aria-label', text);
-    h.innerHTML = '<span class="tw-sizer" aria-hidden="true"></span><span class="tw-typed" aria-hidden="true"></span>';
-    h.firstChild.textContent = text;
-    h.classList.add('tw-ready');
-    var out = h.lastChild, i = 0;
-    (function type() {
-      out.textContent = text.slice(0, ++i);
-      if (i < text.length) {
-        var ch = text.charAt(i - 1);
-        setTimeout(type, ch === ':' ? 380 : ch === ' ' ? 110 : 65 + Math.random() * 45);
-      } else {
-        h.classList.add('tw-done');
-      }
-    })();
-  }
-
-  // Scroll reveal
   if (reduce || !('IntersectionObserver' in window)) return;
-  var targets = document.querySelectorAll(
-    '.section .wrap > *, .page-hero .wrap > *, .grid > *, .stats > *, .steps > li, .split > *'
-  );
-  var seen = new Set();
-  var list = [];
-  targets.forEach(function (el) {
-    if (seen.has(el) || el.closest('.hero')) return;
-    seen.add(el);
-    list.push(el);
-  });
+  course.querySelectorAll('.stone').forEach(function (el, i) { el.style.setProperty('--i', i); });
   document.documentElement.classList.add('js');
-  list.forEach(function (el) {
-    var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-    if (el.parentElement && el.parentElement.matches('.grid, .stats, .steps')) el.style.setProperty('--d', Math.min(sibs, 5) * 0.09 + 's');
-    el.classList.add('reveal');
-  });
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  list.forEach(function (el) { io.observe(el); });
+    if (entries[0].isIntersecting) { course.classList.add('laid'); io.disconnect(); }
+  }, { threshold: 0.35 });
+  io.observe(course);
 })();
