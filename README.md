@@ -29,7 +29,7 @@ Search the HTML for `[` to find every placeholder. The main ones:
 
 1. Push this folder to a private GitHub repository owned by Bedrock.
 2. Cloudflare dashboard → Workers & Pages → Create → Import a repository → choose it. Build command: none. Deploy command: `npx wrangler deploy`.
-3. Turnstile: Cloudflare dashboard → Turnstile → Add widget for `bedrockgroup.org.nz`. Paste the **site key** into `public/contact.html` (replace `TURNSTILE_SITE_KEY`). Add the **secret key** to the Worker as a secret named `TURNSTILE_SECRET`.
+3. Turnstile: Cloudflare dashboard → Turnstile → Add widget for `bedrockgroup.org.nz`. Paste the **site key** into `public/contact.html` (done: site key 0x4AAAAAAGx1F_MULofp6-SL). Add the **secret key** to the Worker as a secret named `TURNSTILE_SECRET`.
 4. Email Sending: Cloudflare dashboard → Email → Email Sending → set up the subdomain `notify.bedrockgroup.org.nz`, and verify `enquiries@bedrockgroup.org.nz` as a destination address. On the free plan the Worker can send only to verified destinations, which is all the form needs.
 5. Custom domain: Worker → Settings → Domains & Routes → add `bedrockgroup.org.nz` and `www.bedrockgroup.org.nz`. Redirect `bedrockgroup.nz` with a Redirect Rule.
 6. Test: send an enquiry from a phone and a laptop; check it arrives in enquiries@ and that Reply goes to the enquirer.
