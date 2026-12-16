@@ -11,12 +11,12 @@
     // Only /api/* runs the Worker; every page and image is served free as a static asset.
     "run_worker_first": ["/api/*"]
   },
-  // Enquiry form email: sent from website@notify.bedrockgroup.org.nz to enquiries@ (a verified destination).
+  // Enquiry form email: sent from website@bedrockgroup.org.nz (Email Routing domain) to Nick, a verified destination. Free; no Email Sending subdomain needed.
   "send_email": [{ "name": "EMAIL" }],
   "workers_dev": true,
   "vars": {
-    "FROM_ADDRESS": "website@notify.bedrockgroup.org.nz",
-    "TO_ADDRESS": "enquiries@bedrockgroup.org.nz"
+    "FROM_ADDRESS": "website@bedrockgroup.org.nz",
+    "TO_ADDRESS": "nick@anglicanmovement.nz"
   },
   // Branch Previews (wrangler preview). Previews never send real enquiries:
   // there is no EMAIL binding here, so the Worker only logs test submissions.
