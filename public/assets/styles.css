@@ -1,5 +1,7 @@
 /* Bedrock Group website
-   Brand kit: terracotta #C83F28, ochre #C46335, earth #2B1810, stone #8C8C8C, white #FFFFFF.
+   Palette (Dec 2026): a grey, rock-and-stone palette (basalt, slate, bluestone, limestone).
+   The logo is recoloured slate to match; no terracotta remains in the interface.
+   Original brand kit: terracotta #C83F28, ochre #C46335, earth #2B1810, stone #8C8C8C, white #FFFFFF.
    Type: Bitter (headings) and Plus Jakarta Sans (paragraphs), self-hosted from assets/fonts (SIL Open Font Licence). */
 
 @font-face { font-family: 'Bitter'; src: url('fonts/bitter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -8,21 +10,23 @@
 @font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/jakarta-italic-var.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
 
 :root {
-  /* Brand kit colours */
-  --terracotta: #C83F28;   /* primary: buttons, links, accents */
-  --ochre: #C46335;        /* secondary accent: rules, highlights, large type only */
-  --earth: #2B1810;        /* text, dark sections, footer */
+  /* Rock palette. Variable names kept from the first build so every rule still works:
+     --terracotta is now slate (primary), --ochre is bluestone, --earth is basalt. */
+  --terracotta: #46525B;   /* slate: buttons, links, accents (8.0:1 on white) */
+  --ochre: #7D8A93;        /* bluestone: rules, highlights, large type only */
+  --earth: #24292D;        /* basalt: text, dark sections, footer */
   --stone: #8C8C8C;        /* lines and quiet details (not body text) */
   --white: #FFFFFF;
+  --brand-terracotta: #5E7180; /* blue-grey accent stone (name kept from the first build; was terracotta #C83F28) */
 
-  /* Working shades derived from the kit */
-  --terracotta-dark: #A63320; /* hover */
-  --sand: #F0EEEB;            /* limestone: alternate background */
-  --sand-deep: #E3DFDA;       /* placeholders, chips */
-  --line: #DED6CE;
-  --muted: #665953;           /* secondary text, 6.8:1 on white */
-  --on-dark: #EADFD8;         /* body text on earth */
-  --ochre-light: #E8A07A;     /* eyebrows on earth */
+  /* Working shades */
+  --terracotta-dark: #2F3940; /* hover */
+  --sand: #EFF0EF;            /* limestone: alternate background */
+  --sand-deep: #E1E4E5;       /* placeholders, chips */
+  --line: #D8DCDE;
+  --muted: #555E64;           /* secondary text, 6.9:1 on white */
+  --on-dark: #DCE1E4;         /* body text on basalt */
+  --ochre-light: #AEBBC3;     /* eyebrows on basalt */
 
   --radius: 6px;
   --max: 1180px;
@@ -78,7 +82,7 @@ strong { font-weight: 700; }
 .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; align-items: center; }
 .nav a { display: inline-block; padding: 10px 14px; text-decoration: none; color: var(--earth); font-weight: 600; font-size: 0.98rem; border-radius: 8px; }
 .nav a:hover { background: var(--sand); color: var(--earth); }
-.nav a[aria-current="page"] { color: var(--earth); box-shadow: inset 0 -3px 0 var(--terracotta); border-radius: 0; }
+.nav a[aria-current="page"] { color: var(--earth); box-shadow: inset 0 -3px 0 var(--brand-terracotta); border-radius: 0; }
 .nav .btn { margin-left: 10px; }
 .nav-toggle { display: none; background: none; border: 1.5px solid var(--earth); color: var(--earth); border-radius: 8px; padding: 10px 14px; font: inherit; font-weight: 700; min-height: 44px; }
 
@@ -110,23 +114,23 @@ strong { font-weight: 700; }
   color: var(--muted); font-size: 0.95rem; font-weight: 600; text-align: center; padding: 16px;
 }
 .photo .placeholder svg { width: 80px; height: 60px; opacity: 0.7; }
-.photo--sand { background: #F2E9E0; }
+.photo--sand { background: #ECEEEE; }
 .section--sand .photo, .section--sand .photo--sand { background: var(--white); border: 1px solid var(--line); }
 .section--sand .card .photo { border: 0; }
-.photo--earth { background: #4A3329; }
+.photo--earth { background: #3A4146; }
 .photo--earth .placeholder { color: var(--on-dark); }
 
 /* Stone course: the dry-stone band that leads into dark sections and the footer */
 .stones { display: block; width: 100%; height: 64px; margin-top: 72px; }
 .stones .s-base { fill: var(--earth); }
-.stones .s-terra { fill: var(--terracotta); }
+.stones .s-terra { fill: var(--brand-terracotta); }
 .stones .s-ochre { fill: var(--ochre); }
 
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
 .stat { border-top: 3px solid var(--terracotta); padding-top: 18px; }
 .stat:nth-child(2) { border-top-color: var(--ochre); }
-.stat:nth-child(3) { border-top-color: var(--stone); }
+.stat:nth-child(3) { border-top-color: var(--brand-terracotta); }
 .stat strong { display: block; font-family: var(--display); font-weight: 700; font-size: 3.6rem; line-height: 1; color: var(--white); letter-spacing: -0.02em; margin-bottom: 8px; }
 .stat span { color: var(--on-dark); }
 
@@ -198,12 +202,13 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, a:focus-visible, 
 fieldset { border: 0; padding: 0; margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .chips label { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--stone); border-radius: 999px; padding: 8px 14px; font-weight: 600; cursor: pointer; min-height: 44px; }
-.chips label:has(input:checked) { border-color: var(--terracotta); background: #FBEDE9; }
+.chips label:has(input:checked) { border-color: var(--terracotta); background: #E8ECEE; }
 .chips input { accent-color: var(--terracotta); width: 18px; height: 18px; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-status { padding: 14px 16px; border-radius: 8px; font-weight: 700; display: none; }
 .form-status.ok { display: block; background: #EEF3E8; color: #2F4A1F; }
 .form-status.err { display: block; background: #FBE6E1; color: #8A2A1A; }
+.hero-title { text-wrap: balance; }
 .privacy { font-size: 0.9rem; color: var(--muted); margin: 0; }
 
 /* CTA band */
@@ -221,7 +226,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .site-footer .brand img { height: 74px; }
 .site-footer .trust { margin: 14px 0 0; font-weight: 600; color: var(--white); }
-.site-footer .legal { border-top: 1px solid rgba(234, 223, 216, 0.22); margin-top: 44px; padding-top: 20px; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
+.site-footer .legal { border-top: 1px solid rgba(220, 225, 228, 0.22); margin-top: 44px; padding-top: 20px; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
 .site-footer .legal .charity { color: var(--white); }
 
 /* Page hero (inner pages) */
@@ -257,12 +262,12 @@ fieldset { border: 0; padding: 0; margin: 0; }
 /* Photos and plans */
 .photo--plan { background: var(--white); border: 1px solid var(--line); }
 .photo--plan img { object-fit: contain; padding: 12px; }
-.photo-caption { position: absolute; left: 12px; bottom: 12px; background: rgba(43, 24, 16, 0.86); color: var(--white); font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.photo-caption { position: absolute; left: 12px; bottom: 12px; background: rgba(36, 41, 45, 0.86); color: var(--white); font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
 
 /* ---------- Home hero: the home sits on its stone course ---------- */
 .hero { padding: 64px 0 0; }
 .hero-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; align-items: start; }
-.hero-title { grid-column: 1 / -1; font-size: clamp(3rem, 7.4vw, 7rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.02em; margin: 0; }
+.hero-title { grid-column: 1 / -1; font-size: clamp(2.6rem, 5.6vw, 5.4rem); font-weight: 800; line-height: 1; max-width: 15em; letter-spacing: -0.02em; margin: 0; }
 .hero-side { grid-column: 2; }
 .hero-side .lead { font-size: 1.15rem; }
 .hero-side .btn-row { margin-top: 20px; }
@@ -273,7 +278,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 
 /* ---------- Track record: 21 stones, one per home ---------- */
 .kaupapa { padding-top: 40px; }
-.course { margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(234, 223, 216, 0.22); }
+.course { margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(220, 225, 228, 0.22); }
 .course h3 { margin: 0 0 6px; }
 .course-note { color: var(--on-dark); margin: 0 0 32px; max-width: 40em; }
 .course-row { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
@@ -281,9 +286,9 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .course-site strong { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--white); margin-top: 14px; }
 .course-site > span:last-child { color: var(--on-dark); font-size: 0.95rem; }
 .course-stones { display: flex; gap: 5px; align-items: end; height: 46px; }
-.stone { flex: 1 1 0; height: 38px; background: var(--terracotta); border-radius: 7px 4px 8px 5px; }
-.stone:nth-child(3n+2) { height: 44px; background: var(--ochre); border-radius: 4px 8px 5px 7px; }
-.stone:nth-child(3n) { height: 34px; background: #8A4A34; border-radius: 6px 6px 4px 8px; }
+.stone { flex: 1 1 0; height: 38px; background: #6E7B84; border-radius: 7px 4px 8px 5px; }
+.stone:nth-child(3n+2) { height: 44px; background: #9AA6AE; border-radius: 4px 8px 5px 7px; }
+.stone:nth-child(3n) { height: 34px; background: #4E5962; border-radius: 6px 6px 4px 8px; }
 .stone:nth-child(4n) { flex-grow: 1.4; }
 .course-site--pending .stone { background: transparent; box-shadow: inset 0 0 0 2px var(--ochre-light); }
 
@@ -326,9 +331,9 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .spec-sep { display: flex; align-items: flex-end; gap: 6px; height: 32px; margin: 48px 0; max-width: 28rem; }
 .spec-sep--right { margin-left: auto; }
 .spec-sep span { display: block; flex: none; }
-.s-earth { background: var(--earth); } .s-terracotta { background: var(--terracotta); } .s-ochre { background: var(--ochre); } .s-accent { background: #8A4A34; }
+.s-earth { background: var(--earth); } .s-terracotta { background: var(--brand-terracotta); } .s-ochre { background: var(--ochre); } .s-accent { background: #5E6A73; }
 .spec-note { display: flex; gap: 20px; align-items: flex-start; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); max-width: 52em; }
-.spec-note-mark { flex: none; width: 32px; height: 20px; margin-top: 6px; background: var(--terracotta); border-radius: 7px 4px 8px 5px; }
+.spec-note-mark { flex: none; width: 32px; height: 20px; margin-top: 6px; background: var(--brand-terracotta); border-radius: 7px 4px 8px 5px; }
 .spec-note p { margin: 0; font-size: 1.05rem; }
 @media (max-width: 760px) {
   .spec-row { grid-template-columns: 1fr; gap: 24px; }
@@ -357,7 +362,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 
 .page-hero--dark {
   background:
-    linear-gradient(90deg, rgba(43, 24, 16, 0.96) 0%, rgba(43, 24, 16, 0.9) 44%, rgba(43, 24, 16, 0.4) 86%),
+    linear-gradient(90deg, rgba(36, 41, 45, 0.96) 0%, rgba(36, 41, 45, 0.9) 44%, rgba(36, 41, 45, 0.4) 86%),
     var(--bg) right center / cover no-repeat var(--earth);
   border-bottom: 0;
 }
@@ -368,7 +373,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
   padding: 56px clamp(24px, 5vw, 64px);
   border-radius: var(--radius);
   background:
-    linear-gradient(90deg, rgba(43, 24, 16, 0.92) 0%, rgba(43, 24, 16, 0.78) 55%, rgba(43, 24, 16, 0.5) 100%),
+    linear-gradient(90deg, rgba(36, 41, 45, 0.92) 0%, rgba(36, 41, 45, 0.78) 55%, rgba(36, 41, 45, 0.5) 100%),
     url(photos/bg-cta-earth.webp) center / cover no-repeat var(--earth);
   color: var(--on-dark);
 }
@@ -385,8 +390,23 @@ fieldset { border: 0; padding: 0; margin: 0; }
   }
   .page-hero--dark {
     background:
-      linear-gradient(rgba(43, 24, 16, 0.88), rgba(43, 24, 16, 0.88)),
+      linear-gradient(rgba(36, 41, 45, 0.88), rgba(36, 41, 45, 0.88)),
       var(--bg) 70% center / cover no-repeat var(--earth);
   }
   .cta--photo { padding: 40px 24px; }
 }
+
+/* ---------- Dec 2026: prefabricated homes row with plan inset, flexibility callout, delivery legend ---------- */
+.spec-photo--inset { position: relative; overflow: visible; }
+.spec-photo--inset > img { border-radius: var(--radius); }
+.spec-plan-inset { position: absolute; right: -14px; bottom: -22px; width: 38%; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; box-shadow: 0 8px 24px rgba(36, 41, 45, 0.16); }
+.spec-plan-inset img { width: 100%; height: auto; object-fit: contain; }
+.spec-plan-inset figcaption { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.flex-note { margin: 0 0 22px; padding: 14px 18px; background: var(--sand); border-left: 3px solid var(--terracotta); border-radius: 0 var(--radius) var(--radius) 0; max-width: 34em; }
+.flex-note strong { display: block; font-family: var(--display); font-size: 1.1rem; margin-bottom: 2px; }
+.flex-note p { margin: 0; }
+.section--sand .flex-note { background: var(--white); }
+@media (max-width: 760px) {
+  .spec-plan-inset { right: 8px; bottom: -18px; width: 42%; }
+}
+.spec-photo--inset > img { width: 100%; height: 100%; object-fit: cover; }
