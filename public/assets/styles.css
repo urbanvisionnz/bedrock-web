@@ -1,6 +1,6 @@
 /* Bedrock Group website
    Palette (Dec 2026): a grey, rock-and-stone palette (basalt, slate, bluestone, limestone).
-   The terracotta and ochre now live only in the logo and a few accent stones.
+   The logo is recoloured slate to match; no terracotta remains in the interface.
    Original brand kit: terracotta #C83F28, ochre #C46335, earth #2B1810, stone #8C8C8C, white #FFFFFF.
    Type: Bitter (headings) and Plus Jakarta Sans (paragraphs), self-hosted from assets/fonts (SIL Open Font Licence). */
 
@@ -17,7 +17,7 @@
   --earth: #24292D;        /* basalt: text, dark sections, footer */
   --stone: #8C8C8C;        /* lines and quiet details (not body text) */
   --white: #FFFFFF;
-  --brand-terracotta: #C83F28; /* logo colour, used sparingly as a warm accent */
+  --brand-terracotta: #5E7180; /* blue-grey accent stone (name kept from the first build; was terracotta #C83F28) */
 
   /* Working shades */
   --terracotta-dark: #2F3940; /* hover */
