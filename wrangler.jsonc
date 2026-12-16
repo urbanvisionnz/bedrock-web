@@ -11,9 +11,8 @@
     // Only /api/* runs the Worker; every page and image is served free as a static asset.
     "run_worker_first": ["/api/*"]
   },
-  // Email sending needs bedrockgroup.org.nz on Cloudflare first. Until then the form asks people to email Nick.
-  // Uncomment once Email Sending is set up for notify.bedrockgroup.org.nz:
-  // "send_email": [{ "name": "EMAIL" }],
+  // Enquiry form email: sent from website@notify.bedrockgroup.org.nz to enquiries@ (a verified destination).
+  "send_email": [{ "name": "EMAIL" }],
   "workers_dev": true,
   "vars": {
     "FROM_ADDRESS": "website@notify.bedrockgroup.org.nz",
